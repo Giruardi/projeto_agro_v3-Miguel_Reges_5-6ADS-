@@ -20,9 +20,14 @@ app.get('/startups', (req, res) => {
 
 
 app.post('/startups', (req, res) => {
-  const novaStartup = req.body;
-  novaStartup.id = listaStartups.length + 1; // ID automático
-  listaStartups.push(novaStartup); // Guarda na lista
+  const { nome, especialidade, anoAbertura } = req.body; 
+  const novaStartup = {
+    id: startups.length + 1,
+    nome,
+    especialidade,
+    anoAbertura: parseInt(anoAbertura) 
+  };
+  startups.push(novaStartup);
   res.status(201).json(novaStartup);
 });
 
@@ -30,7 +35,7 @@ app.post('/startups', (req, res) => {
 app.delete('/startups/:id', (req, res) => {
   const idParaDeletar = parseInt(req.params.id);
   const index = startups.findIndex(s => s.id === idParaDeletar);
- 
+
   if (index !== -1) {
     startups.splice(index, 1); // Remove da lista
     res.status(200).json({ mensagem: "Deletado com sucesso" });
@@ -43,7 +48,7 @@ app.delete('/startups/:id', (req, res) => {
 app.put('/startups/:id', (req, res) => {
   const idParaEditar = parseInt(req.params.id);
   const index = startups.findIndex(s => s.id === idParaEditar);
- 
+
   if (index !== -1) {
     startups[index].nome = req.body.nome;
     startups[index].especialidade = req.body.especialidade;
